@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Vitarights — Entdecke was möglich ist</title>
+<meta name="description" content="Echte Erfahrungen und persönliche Begleitung – für dich und dein Tier.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Was wäre, wenn dein Körper einfach besser funktioniert?">
+<meta property="og:description" content="Echte Erfahrungen und persönliche Begleitung – für dich und dein Tier.">
+<meta property="og:image" content="https://vitarights-world.github.io/vitarighst-app/vorschau-interesse.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://vitarights-world.github.io/vitarighst-app/vorschau-interesse.jpg">
+<style>
+  :root {
+    --navy: #1a2744;
+    --navy-mid: #243258;
+    --navy-light: #2e3f6e;
+    --beige: #f5f0e8;
+    --beige-mid: #ede8de;
+    --white: #ffffff;
+    --text-dark: #1a2744;
+    --text-mid: #4a5578;
+    --text-light: #8a93b0;
+    --accent: #4a7fa5;
+    --accent-light: #e8f1f8;
+    --gold: #c9a84c;
+    --gold-light: #f9f3e6;
+    --green: #3a7d5a;
+    --green-light: #eaf4ef;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--beige);
+    color: var(--text-dark);
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    padding: 48px 24px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; left: 20px;
+    width: 130px; height: 130px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 50%;
+  }
+  .hero > * { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 14px;
+  }
+  .hero-title {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .hero-title span { color: #a9c8e0; }
+  .hero-sub {
+    font-size: 17px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+
+  /* TOGGLE */
+  .toggle-wrap {
+    display: flex;
+    background: rgba(255,255,255,0.12);
+    border-radius: 50px;
+    padding: 4px;
+    margin: 0 auto;
+    max-width: 280px;
+  }
+  .toggle-btn {
+    flex: 1;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s;
+    background: transparent;
+    color: rgba(255,255,255,0.7);
+  }
+  .toggle-btn.active {
+    background: var(--white);
+    color: var(--navy);
+  }
+
+  /* SECTIONS */
+  .section { padding: 28px 20px 0; }
+  .section-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 14px;
+  }
+
+  /* INTRO KARTE */
+  .hook-line {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.35;
+    margin-bottom: 14px;
+  }
+  .hook-sub {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-mid);
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+  .intro-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 4px rgba(26,39,68,0.06);
+  }
+  .intro-card p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--text-mid);
+  }
+  .intro-card strong { color: var(--text-dark); }
+
+  /* THEMEN-PILLS */
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .pill {
+    padding: 7px 14px;
+    border-radius: 50px;
+    background: var(--accent-light);
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* VIDEO */
+  .video-wrap {
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(26,39,68,0.15);
+    margin-bottom: 12px;
+  }
+  .video-wrap iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/9;
+    border: none;
+  }
+  .video-label {
+    background: var(--navy);
+    color: var(--white);
+    padding: 12px 16px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  /* AUSSAGEN */
+  .quote-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 4px rgba(26,39,68,0.06);
+    border-left: 4px solid var(--accent);
+  }
+  .quote-text {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-mid);
+    font-style: italic;
+  }
+  .quote-text::before { content: '„'; color: var(--text-light); font-size: 20px; font-style: normal; }
+  .quote-text::after { content: '“'; color: var(--text-light); font-size: 20px; font-style: normal; }
+  .quote-author {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-light);
+    font-style: normal;
+    text-align: right;
+  }
+
+  /* BRÜCKE: Problem → Erfahrungen */
+  .bridge-text {
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    padding: 0 4px;
+  }
+
+  /* SCHWEBENDER WHATSAPP-BUTTON */
+  .fab-wa {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--green);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(26,39,68,0.35);
+    z-index: 100;
+  }
+  .fab-wa:active { opacity: .85; }
+
+  /* WIE FUNKTIONIERT ES */
+  .how-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 4px rgba(26,39,68,0.06);
+  }
+  .how-card p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-mid);
+  }
+
+  /* FAQ */
+  .faq-item {
+    background: var(--white);
+    border-radius: var(--radius);
+    margin-bottom: 8px;
+    box-shadow: 0 1px 4px rgba(26,39,68,0.06);
+    overflow: hidden;
+  }
+  .faq-q {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 16px 18px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .faq-q span:last-child { color: var(--accent); transition: transform .2s; flex-shrink: 0; }
+  .faq-item.open .faq-q span:last-child { transform: rotate(180deg); }
+  .faq-a { display: none; padding: 0 18px 16px; font-size: 15px; line-height: 1.7; color: var(--text-mid); }
+  .faq-item.open .faq-a { display: block; }
+  .note-box {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-mid);
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    border-left: 4px solid var(--accent);
+  }
+
+  /* HIDDEN */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* DESKTOP */
+  @media (min-width: 700px) {
+    body { max-width: 700px; }
+    .section { padding: 36px 32px 0; }
+    .hero { padding: 56px 40px 48px; }
+    .hero-title { font-size: 38px; }
+    .hero-sub { font-size: 19px; }
+    .hook-line { font-size: 28px; }
+    .hook-sub { font-size: 18px; }
+    .bridge-text { font-size: 18px; }
+    .section-label { font-size: 13px; }
+    .intro-card, .how-card { padding: 28px; }
+    .intro-card p, .how-card p { font-size: 19px; }
+    .quote-card { padding: 26px; }
+    .quote-text { font-size: 18px; }
+    .quote-author { font-size: 14px; }
+    .pill { font-size: 15px; padding: 9px 16px; }
+    .video-label { font-size: 16px; padding: 14px 18px; }
+
+  }
+
+  /* WIDE DESKTOP: Sidebar-Layout mit fixiertem Kontaktblock */
+  @media (min-width: 1000px) {
+    body {
+      max-width: 1040px;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      align-items: start;
+      gap: 0 32px;
+    }
+    .main-content { grid-column: 1; grid-row: 1; }
+    #berater-section {
+      grid-column: 2;
+      grid-row: 1;
+      position: sticky;
+      top: 24px;
+      margin: 24px 0 0 0 !important;
+    }
+    .legal-footer { grid-column: 1 / -1; grid-row: 2; }
+  }
+</style>
+</head>
+<body>
+
+
+<div class="main-content">
+
+
+<a id="fab-wa" href="#" target="_blank" class="fab-wa">&#128172;</a>
+
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Vitarights Innovations</div>
+  <div class="hero-title">Was wäre, wenn dein Körper<br><span>einfach besser funktioniert?</span></div>
+  <div class="hero-sub">Echte Erfahrungen. Persönliche Begleitung. Kein Versprechen ohne Substanz.</div>
+  <div class="toggle-wrap">
+    <button class="toggle-btn active" onclick="setView('mensch',this)">👤 Für mich</button>
+    <button class="toggle-btn" onclick="setView('tier',this)">🐾 Für mein Tier</button>
+  </div>
+  <p style="text-align:center;font-size:13px;color:rgba(255,255,255,0.6);margin-top:8px;margin-bottom:0">Mensch oder Tier? Wähle was für dich passt.</p>
+</div>
+
+
+<!-- MENSCH -->
+<div id="view-mensch" class="view active">
+
+  <div class="section">
+    <div class="hook-line">Du fragst dich: Wann zum Teufel hört das endlich auf?</div>
+    <div class="intro-card">
+      <p>Immer müde. Immer wieder Kopfschmerzen. Allergien, Schlafprobleme, Stress — Dinge, mit denen du dich irgendwie arrangiert hast, weil es keine echte Lösung zu geben schien.</p>
+      <div class="pills">
+        <div class="pill">😴 Schlaf & Energie</div>
+        <div class="pill">🤯 Kopfschmerzen</div>
+        <div class="pill">🌿 Allergien</div>
+        <div class="pill">😰 Stress & Nerven</div>
+        <div class="pill">🦴 Gelenke & Bewegung</div>
+        <div class="pill">🧠 Konzentration</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="intro-card">
+      <p><strong>Stell dir vor:</strong> Erholter Schlaf, statt morgens schon erschöpft zu sein. Klarer Kopf, statt Kopfschmerzen, die den Tag bestimmen. Tage, an denen du nicht an die nächste Allergie-Welle denkst. Und das Gefühl, endlich weiterzukommen — statt dich gesundheitlich nur im Kreis zu drehen.</p>
+    </div>
+  </div>
+
+<div class="section">
+  <div class="section-label">So funktioniert's</div>
+  <div class="how-card">
+    <p>Der Beosigner® Plus arbeitet mit kohärentem Licht — einem geordneten Licht, das Zellen "verstehen" und für ihre eigene Regulation nutzen können. Bei der Anwendung wird für wenige Sekunden vitalisiert; das unterstützt, was der Körper von Natur aus kann — nämlich Eigenregulation. Das funktioniert bei Menschen genauso wie bei Tieren. Je nach Thema gibt es passende BeoKeys, die einfach eingesteckt werden.</p>
+  </div>
+</div>
+
+<div class="section">
+    <div class="bridge-text">Du bist nicht allein damit — hier erzählen andere von ihrem Weg:</div>
+    <div class="section-label">Anwenderstimmen</div>
+    <div class="quote-card">
+      <div class="quote-text">Ich habe mich lange nicht mehr getraut, Auto zu fahren – die Anspannung war einfach zu groß, und das hat mein ganzes Leben eingeschränkt. Seit einigen Wochen nutze ich den Beosigner Plus mit dem BeoKey Joy. Ich fühle mich viel ruhiger und sicherer und sitze inzwischen wieder selbst am Steuer. Für mich ist das ein riesiges Stück Lebensqualität!</div>
+    </div>
+    <div class="quote-card">
+      <div class="quote-text">Monatelang war ich völlig ausgelaugt und oft wackelig auf den Beinen. Seit sechs Wochen vitalisiere ich mich zweimal am Tag für jeweils nur 30 Sekunden. Ich fühle mich wieder stabil, fit und habe richtig Energie für meinen Alltag.</div>
+    </div>
+    <div class="quote-card">
+      <div class="quote-text">Meine Haut hat mich jahrelang auf Trab gehalten – vor allem nachts. Seit ich den Beosigner Plus verwende, ist sie spürbar ruhiger geworden. Und ich kann endlich wieder richtig durchschlafen.</div>
+    </div>
+    <div class="quote-card">
+      <div class="quote-text">Früher hat mich gefühlt jeder Schnupfen im Büro erwischt. Seit ich den Beosigner Plus nutze, komme ich erstaunlich gut durch den Winter – obwohl um mich herum alle schniefen und husten.</div>
+    </div>
+
+    <p style="font-size:13px;color:var(--text-light);line-height:1.6;margin-top:6px;text-align:center">Persönliche Erfahrungen von Anwendern, in ihren eigenen Worten. Jeder Körper reagiert individuell.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Sieh selbst</div>
+    <div class="video-wrap">
+      <iframe src="https://player.vimeo.com/video/1174418837?h=bc245f4c7b&title=0&byline=0&portrait=0" allowfullscreen loading="lazy"></iframe>
+      <div class="video-label">&#9654; Beosigner&#174; Plus</div>
+    </div>
+    <div class="video-wrap">
+      <iframe src="https://player.vimeo.com/video/1174455172?h=f618073272&title=0&byline=0&portrait=0" allowfullscreen loading="lazy"></iframe>
+      <div class="video-label">&#9654; ViSponder&#174; Plus</div>
+    </div>
+    <div class="video-wrap">
+      <iframe src="https://player.vimeo.com/video/1174430553?h=cd71f2a323&title=0&byline=0&portrait=0" allowfullscreen loading="lazy"></iframe>
+      <div class="video-label">&#9654; FREEONIC&#174; me</div>
+    </div>
+    <div class="video-wrap">
+      <iframe src="https://player.vimeo.com/video/1174438879?h=7f146a086e&title=0&byline=0&portrait=0" allowfullscreen loading="lazy"></iframe>
+      <div class="video-label">&#9654; Luxood&#174; Plus</div>
+    </div>
+  </div>
+
+  
+
+
+
+
+
+</div>
+
+<!-- TIER -->
+<div id="view-tier" class="view">
+
+  <div class="section">
+    <div class="bridge-text">Genau wie beim Menschen — nur für deinen Liebling. Viele Halter schätzen es, dabei mehr Eigenverantwortung für das Wohlbefinden ihres Tieres übernehmen zu können.</div>
+  </div>
+
+  <div class="section">
+    <div class="hook-line">Mehr Sorgen als Freude mit deinem Tier?</div>
+    <div class="hook-sub">Dann wird es Zeit, dass es für euch beide wieder leichter wird.</div>
+    <div class="intro-card">
+      <p>Dein Tier kratzt sich ständig. Hat Probleme mit den Gelenken. Wird älter, und du merkst, wie die Lebensfreude nachlässt. Chronische Ohrentzündungen, Verdauungsprobleme, Ängste — du hast schon viel versucht.</p>
+      <div class="pills">
+        <div class="pill">🐾 Juckreiz & Allergien</div>
+        <div class="pill">🦴 Gelenke & Bewegung</div>
+        <div class="pill">👂 Ohrentzündungen</div>
+        <div class="pill">😰 Angst & Stress</div>
+        <div class="pill">🍽️ Verdauung</div>
+        <div class="pill">✨ Vitalität im Alter</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="intro-card">
+      <p><strong>Stell dir vor:</strong> Entspannte Spaziergänge, statt ständigem Kratzen und Knabbern. Ruhige Nächte für euch beide, statt sorgenvoller Gedanken. Ein Tier, das wieder Lust auf Bewegung hat. Und für dich: Zeit für gemeinsame Momente — statt stundenlangem Suchen im Internet nach der nächsten Lösung.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="bridge-text">Du bist nicht allein damit — auch andere Tierhalter haben einen Weg für sich und ihr Tier gefunden:</div>
+    <div class="section-label">Anwenderstimmen</div>
+    <div class="quote-card">
+      <div class="quote-text">Unsere Katze ist in die Jahre gekommen und war zuletzt ziemlich steif unterwegs. Seit wir den Beosigner Plus mit dem Animal Key nutzen, bewegt sie sich viel lieber, springt wieder auf kleine Absätze und fängt sogar wieder an zu spielen. Wir sind so dankbar für jeden Tag mit ihr.</div>
+    </div>
+    
+    <div class="quote-card">
+      <div class="quote-text">Mein älteres Pferd lief lange steif und hatte kaum noch Lust, sich zu bewegen. Seit ich den Beosigner® Plus mit dem Animal Key Plus nutze, ist es sichtbar lockerer geworden und geht wieder mit Freude über die Koppel.</div>
+    </div>
+    <div class="quote-card">
+      <div class="quote-text">Mein Pferd war beim Ausreiten immer extrem schreckhaft, manchmal regelrecht panisch. Dadurch war ich selbst auch sehr gestresst. Der Beosigner® Plus mit dem Stability Key Plus hat mich selbst deutlich entspannt — und auch mein Pferd ist deutlich ruhiger geworden. So macht der Ausritt endlich Spaß.</div>
+    </div>
+    <div class="quote-card">
+      <div class="quote-text">Unsere Hündin hat sich ständig gekratzt, und auch ihr Bauch war immer wieder durcheinander. Wir haben über zwei Jahre lang vieles ausprobiert. Seit wir den Beosigner® Plus nutzen, ist sie so viel entspannter, kratzt sich deutlich weniger, und ihr Bauch ist zur Ruhe gekommen. Es ist so schön, sie so zufrieden zu sehen!</div>
+    </div>
+
+    <p style="font-size:13px;color:var(--text-light);line-height:1.6;margin-top:6px;text-align:center">Persönliche Erfahrungen von Tierhaltern, in ihren eigenen Worten. Jedes Tier reagiert individuell.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Sieh selbst</div>
+    <div class="video-wrap">
+      <iframe src="https://player.vimeo.com/video/1123895760?title=0&byline=0&portrait=0" allowfullscreen loading="lazy"></iframe>
+      <div class="video-label">🐕 Hüftprobleme beim Hund — Anwendung mit dem Beosigner</div>
+    </div>
+    <div class="video-wrap">
+      <iframe src="https://player.vimeo.com/video/1050468600?h=e3e8078022&title=0&byline=0&portrait=0" allowfullscreen loading="lazy"></iframe>
+      <div class="video-label">🐕 Ältere Hunde — mehr Lebensqualität im Alter</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Sieh selbst — beim Pferd</div>
+    <div class="video-wrap">
+      <iframe src="https://player.vimeo.com/video/1069339049?h=e03dfd132f&title=0&byline=0&portrait=0" allowfullscreen loading="lazy"></iframe>
+      <div class="video-label">🐴 Pferd — Allergie mit dem Beosigner</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Weitere Erfahrungsberichte</div>
+    <div class="quote-card">
+      <div class="quote-text">Mein Hund war beim Autofahren immer sehr unruhig. Hecheln, Fiepen &mdash; l&#228;ngere Fahrten waren f&#252;r alle sehr anstrengend. Seit wir den Freeonic me an seinem Geschirr befestigen ist er beim Autofahren ganz ruhig. Mir war nicht klar, dass ihn die Elektronik im Auto so gestresst hat.</div>
+      <div class="quote-author">FREEONIC&#174; me &mdash; Hundehalterin</div>
+    </div>
+    <div class="quote-card">
+      <div class="quote-text">Mein Pferd hat einen ViSponder Flexibility am Reithalfter. Seitdem ist der Galopp viel lockerer und er tritt besser unter. Erstaunlich!</div>
+      <div class="quote-author">ViSponder&#174; Flexibility &mdash; Reiterin</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="section">
+  <div class="section-label">Häufige Fragen</div>
+    <div class="faq-item"><button class="faq-q" onclick="this.parentNode.classList.toggle('open')"><span>Brauche ich Vorkenntnisse?</span><span>&#9662;</span></button><div class="faq-a">Nein. Die Anwendung ist einfach und in wenigen Minuten gelernt. Ich zeige dir alles persönlich – und zusätzlich bekommst du von mir eine Kunden-App, die dir jede Anwendung Schritt für Schritt erklärt, mit Bildern und Punkten für Mensch und Tier.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="this.parentNode.classList.toggle('open')"><span>Bin ich nach dem Kauf auf mich allein gestellt?</span><span>&#9662;</span></button><div class="faq-a">Nein, ganz im Gegenteil. Ich bin auch nach dem Kauf dauerhaft für dich da – bei Fragen, neuen Themen oder wenn du einfach mal unsicher bist. Du bekommst nicht nur ein Gerät, sondern mich als persönliche Begleitung dazu.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="this.parentNode.classList.toggle('open')"><span>Wie viel Zeit kostet das im Alltag?</span><span>&#9662;</span></button><div class="faq-a">Sehr wenig. Vitalisiert wird jeweils nur einige Sekunden pro Punkt. Die tägliche Basis-Anwendung dauert meist nur ein bis zwei Minuten und lässt sich gut in den Alltag einbauen – morgens, abends oder nebenbei beim Kuscheln mit dem Tier.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="this.parentNode.classList.toggle('open')"><span>Kann ich ein Gerät für mich und mein Tier nutzen?</span><span>&#9662;</span></button><div class="faq-a">Ja. Ein Gerät kann für die ganze Familie genutzt werden – für dich, deinen Partner, die Kinder und deine Tiere. Ich zeige dir, was du bei Mensch und Tier jeweils beachten solltest.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="this.parentNode.classList.toggle('open')"><span>Welches Gerät passt zu mir?</span><span>&#9662;</span></button><div class="faq-a">Das hängt davon ab, was du dir wünschst. Vitarights hat neben dem Beosigner® Plus auch den ViSponder®, den FREEONIC® me und den Luxood® Plus. Gemeinsam finden wir heraus, womit du am besten startest – du brauchst nicht gleich alles.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="this.parentNode.classList.toggle('open')"><span>Muss ich daran glauben, damit es funktioniert?</span><span>&#9662;</span></button><div class="faq-a">Nein. Du wendest es einfach an und beobachtest in Ruhe, was sich bei dir oder deinem Tier verändert. Viele Tierhalter starten übrigens gerade deshalb, weil Tiere keine Erwartungen haben.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="this.parentNode.classList.toggle('open')"><span>Wie schnell merke ich etwas?</span><span>&#9662;</span></button><div class="faq-a">Das ist sehr individuell. Manche spüren schon nach den ersten Anwendungen eine Veränderung, bei anderen zeigt sich das nach einigen Wochen regelmäßiger Anwendung. Ich helfe dir, dranzubleiben, und passe die Anwendung bei Bedarf mit dir an.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="this.parentNode.classList.toggle('open')"><span>Verträgt sich das mit Medikamenten oder einer Therapie?</span><span>&#9662;</span></button><div class="faq-a">Der Beosigner® Plus ergänzt eine ärztliche oder tierärztliche Behandlung – er ersetzt sie nicht. Bitte setze nichts eigenmächtig ab. Wenn du oder dein Tier Medikamente bekommt, sprich vorher kurz mit mir, dann zeige ich dir die passende Anwendung.</div></div>
+</div>
+
+<div class="section">
+  <div class="note-box">Der Beosigner&#174; Plus gibt dem Körper Impulse, seine eigene Regulation wieder ins Gleichgewicht zu bringen. Wie deutlich und wie schnell sich das zeigt, ist bei jedem Menschen und jedem Tier anders. Er ergänzt eine ärztliche oder tierärztliche Behandlung, ersetzt sie aber nicht.</div>
+</div>
+
+<div id="berater-section" style="display:none;background:var(--navy);border-radius:16px;padding:28px 20px;margin:24px 20px 28px;text-align:center">
+  <div id="b-avatar" style="width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:white;margin:0 auto 12px"></div>
+  <div id="b-name" style="color:white;font-size:19px;font-weight:700;margin-bottom:4px"></div>
+  <div style="color:rgba(255,255,255,0.6);font-size:13px;margin-bottom:16px">Dein Vitarights Berater</div>
+  <div style="color:rgba(255,255,255,0.8);font-size:15px;line-height:1.6;margin-bottom:18px">Wenn du jetzt neugierig geworden bist, freu ich mich auf deine Fragen &#8212; ganz unverbindlich und entspannt &#128522;</div>
+  <div id="b-wa-row" style="display:none;margin-bottom:8px">
+    <a id="b-wa-link" href="#" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:white;border-radius:10px;padding:14px;text-decoration:none;font-weight:700;font-size:16px">&#128172; WhatsApp schreiben</a>
+  </div>
+  <div id="b-email-row" style="display:none">
+    <a id="b-email-link" href="#" style="display:flex;align-items:center;justify-content:center;gap:8px;background:rgba(255,255,255,0.1);color:white;border-radius:10px;padding:13px;text-decoration:none;font-weight:600;font-size:15px">&#9993;&#65039; E-Mail schreiben</a>
+  </div>
+  <div id="status-hint" style="display:none;margin-top:14px;background:rgba(255,255,255,0.08);border-radius:12px;padding:16px 18px;color:rgba(255,255,255,0.92);font-size:14px;line-height:1.6;text-align:left">
+    <b style="font-size:15px;color:#ffffff">&#128241; Magst du erstmal nur reinschnuppern?</b> Kleiner Tipp: Speicher dir meine Nummer ab &#8212; nur dann zeigt dir WhatsApp meinen Status, und du verpasst nichts. Dort teile ich hilfreiche und n&#252;tzliche Infos, <b>gratis Webinar-Einladungen</b> und den Zugang zu meiner Gesundheits-Gruppe.
+  </div>
+</div>
+
+<script>
+function setView(v, btn) {
+  document.querySelectorAll('.view').forEach(function(el){el.classList.remove('active');});
+  document.getElementById('view-'+v).classList.add('active');
+  document.querySelectorAll('.toggle-btn').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+}
+
+function makeWaLink(phone, name) {
+  if(!phone) return '#';
+  var clean = phone.replace(/[^0-9+]/g,'');
+  if(clean.startsWith('+')){}
+  else if(clean.startsWith('00')) clean = '+' + clean.substring(2);
+  else if(clean.startsWith('0')) clean = '+49' + clean.substring(1);
+  var num = clean.replace('+','');
+  var msg = encodeURIComponent('Hallo ' + (name||'') + ', ich habe mir deine Seite angeschaut und möchte gerne mehr erfahren 😊');
+  return 'https://wa.me/' + num + '?text=' + msg;
+}
+
+function generateMyLink(){
+  var n=document.getElementById('ob-n').value.trim();
+  var t=document.getElementById('ob-t').value.trim();
+  var e=document.getElementById('ob-e').value.trim();
+  if(!n){alert('Bitte deinen Namen eintragen.');return;}
+  var data={n:n,t:t,e:e};
+  var d=btoa(encodeURIComponent(JSON.stringify(data)).replace(/%([0-9A-F]{2})/g,function(_,p){return String.fromCharCode(parseInt(p,16))}));
+  var base=window.location.href.split('#')[0].split('?')[0];
+  var link=base+'#d='+d;
+  document.getElementById('ob-link-out').value=link;
+  document.getElementById('ob-link-box').style.display='block';
+  copyMyLink();
+}
+function copyMyLink(){
+  var link=document.getElementById('ob-link-out').value;
+  try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(link);}}catch(ex){}
+  var ta=document.createElement('textarea');ta.value=link;ta.style.position='fixed';ta.style.left='-9999px';
+  document.body.appendChild(ta);ta.focus();ta.select();
+  try{document.execCommand('copy');}catch(ex){}
+  document.body.removeChild(ta);
+  var ok=document.getElementById('ob-copy-ok');
+  if(ok){ok.style.display='block';setTimeout(function(){ok.style.display='none';},3000);}
+}
+
+function initPage() {
+  try {
+    // Hash #d= lesen
+    var bname='', bphone='', bemail='';
+    var hash=window.location.hash.substring(1);
+    if(hash.indexOf('d=')===0){
+      try{
+        var dec=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(hash.substring(2))))));
+        bname=dec.n||''; bphone=dec.t||''; bemail=dec.e||'';
+      }catch(ex){}
+    }
+    if(bname){
+      var firstName=bname.trim().split(' ')[0];
+
+      // Berater-Bereich am Ende befüllen
+      var bs=document.getElementById('berater-section');
+      if(bs)bs.style.display='block';
+      var bn=document.getElementById('b-name');
+      if(bn)bn.textContent=bname;
+      var av=document.getElementById('b-avatar');
+      if(av){var pts=bname.trim().split(' ');av.textContent=pts.map(function(w){return w[0]||'';}).join('').substring(0,2).toUpperCase();}
+      if(bphone){
+        var waRow=document.getElementById('b-wa-row');
+        var waLink=document.getElementById('b-wa-link');
+        if(waRow)waRow.style.display='block';
+        if(waLink)waLink.href=makeWaLink(bphone, firstName);
+        var fab=document.getElementById('fab-wa');
+        if(fab){fab.style.display='flex';fab.href=makeWaLink(bphone, firstName);}
+        var statusHint=document.getElementById('status-hint');
+        if(statusHint)statusHint.style.display='block';
+      }
+      if(bemail){
+        var eRow=document.getElementById('b-email-row');
+        var eLink=document.getElementById('b-email-link');
+        if(eRow)eRow.style.display='block';
+        if(eLink)eLink.href='mailto:'+bemail;
+      }
+    }
+  } catch(e) {}
+}
+
+initPage();
+</script>
+
+<div class="legal-footer" style="background:var(--beige-mid);border-top:1px solid #e0dbd0;padding:14px 20px;text-align:center;font-size:13px;color:var(--text-light);max-width:430px;margin:0 auto"><a id="legal-impressum" href="impressum.html" style="color:var(--text-light);text-decoration:none;margin:0 10px">Impressum</a> &middot; <a id="legal-datenschutz" href="datenschutz.html" style="color:var(--text-light);text-decoration:none;margin:0 10px">Datenschutz</a></div>
+<script>
+(function(){
+  function setupLegalLinks(){
+    try{
+      var n='', str='', city='', t='', e='';
+      // Priorität 1: #d= Hash (verhindert fremde localStorage-Daten)
+      var hash=window.location.hash.substring(1);
+      if(hash.indexOf('d=')===0){
+        try{
+          var dec=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(hash.substring(2))))));
+          n=dec.n||''; str=dec.str||''; city=dec.city||''; t=dec.t||''; e=dec.e||'';
+        }catch(ex){}
+      }
+      // Priorität 2: localStorage (eigene Daten)
+      if(!n){
+        n=localStorage.getItem("vr_name")||""; str=localStorage.getItem("vr_street")||"";
+        city=localStorage.getItem("vr_city")||""; t=localStorage.getItem("vr_phone")||"";
+        e=localStorage.getItem("vr_email")||"";
+      }
+      var newHash = n ? "#d="+encodeURIComponent(btoa(encodeURIComponent(JSON.stringify({n:n,str:str,city:city,t:t,e:e})).replace(/%([0-9A-F]{2})/g,function(_,p){return String.fromCharCode(parseInt(p,16))}))) : "";
+      var base = window.location.href.split("?")[0].split("#")[0];
+      var dir = base.substring(0, base.lastIndexOf("/")+1);
+      var impEl = document.getElementById("legal-impressum");
+      var dsEl = document.getElementById("legal-datenschutz");
+      if(impEl) impEl.setAttribute("href", dir + "impressum.html" + newHash);
+      if(dsEl) dsEl.setAttribute("href", dir + "datenschutz.html" + newHash);
+    }catch(ex){}
+  }
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", setupLegalLinks);
+  } else {
+    setupLegalLinks();
+  }
+})();
+</script>
+</body>
+</html>
